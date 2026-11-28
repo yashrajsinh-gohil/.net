@@ -1,0 +1,37 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs"
+Inherits="PlacementDashboard.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>Placement Dashboard</title>
+ <link href="~/Content/Site.css" rel="stylesheet" />
+ <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+ </asp:ContentPlaceHolder>
+</head>
+<body>
+ <form id="form1" runat="server">
+ <header class="topbar">
+ <div class="container">
+ <a class="brand" href="~/Default.aspx" runat="server">Placement
+Cell</a>
+ <nav>
+ <a href="~/Default.aspx" runat="server">Dashboard</a>
+ <a href="~/Students.aspx" runat="server">Students</a>
+ <a href="~/Companies.aspx" runat="server">Companies</a>
+ <a href="~/Placements.aspx" runat="server">Placements</a>
+ <a href="~/Reports.aspx" runat ="server">Reports</a>
+ </nav>
+ </div>
+ </header>
+ <main class="container">
+ <asp:ContentPlaceHolder ID="MainContent" runat="server">
+ </asp:ContentPlaceHolder>
+ </main>
+ <footer>
+ &copy; <%: DateTime.Now.Year %> Placement Dashboard
+ </footer>
+ </form>
+</body>
+</html>

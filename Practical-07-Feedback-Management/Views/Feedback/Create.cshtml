@@ -1,0 +1,28 @@
+@model FeedbackManagement.Models.Feedback
+@{
+ ViewData["Title"] = "Feedback Form";
+}
+<div class="container mt-4">
+ <div class="card shadow p-4">
+ <h2 class="text-center mb-4">Feedback Form</h2>
+ <p>Please share your feedback with us.</p>
+ <form asp-controller="Feedback"
+ asp-action="Create"
+ method="post">
+ @Html.AntiForgeryToken()
+ <div asp-validation-summary="ModelOnly"
+ class="text-danger"></div>
+ <partial name="_FeedbackForm" model="Model" />
+ </form>
+ <div class="mt-3">
+ <a asp-controller="Feedback"
+ asp-action="Index"
+ class="btn btn-secondary">
+ View Feedback List
+ </a>
+ </div>
+ </div>
+</div>
+@section Scripts {
+ <partial name="_ValidationScriptsPartial" />
+}

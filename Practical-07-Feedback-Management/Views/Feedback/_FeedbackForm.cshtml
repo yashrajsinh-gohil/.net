@@ -1,0 +1,42 @@
+@model FeedbackManagement.Models.Feedback
+@using Microsoft.AspNetCore.Mvc.Rendering
+<div class="mb-3">
+ @Html.LabelFor(m => m.Name, new { @class = "form-label" })
+ @Html.TextBoxFor(m => m.Name,
+ new { @class = "form-control", placeholder = "Enter your name" })
+ @Html.ValidationMessageFor(m => m.Name, "",
+ new { @class = "text-danger" })
+</div>
+<div class="mb-3">
+ @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+ @Html.TextBoxFor(m => m.Email,
+ new { @class = "form-control", placeholder = "Enter your email" })
+ @Html.ValidationMessageFor(m => m.Email, "",
+ new { @class = "text-danger" })
+</div>
+<div class="mb-3">
+ @Html.LabelFor(m => m.Rating, new { @class = "form-label" })
+ @Html.DropDownListFor(m => m.Rating,
+ new List<SelectListItem>
+ {
+ new SelectListItem { Text = "Select Rating", Value = "0" },
+ new SelectListItem { Text = "1 - Poor", Value = "1" },
+ new SelectListItem { Text = "2 - Fair", Value = "2" },
+ new SelectListItem { Text = "3 - Good", Value = "3" },
+ new SelectListItem { Text = "4 - Very Good", Value = "4" },
+ new SelectListItem { Text = "5 - Excellent", Value = "5" }
+ },
+ new { @class = "form-select" })
+ @Html.ValidationMessageFor(m => m.Rating, "",
+ new { @class = "text-danger" })
+</div>
+<div class="mb-3">
+ @Html.LabelFor(m => m.Comments, new { @class = "form-label" })
+ @Html.TextAreaFor(m => m.Comments, 4, 40,
+ new { @class = "form-control", placeholder = "Write your feedback" })
+ @Html.ValidationMessageFor(m => m.Comments, "",
+ new { @class = "text-danger" })
+</div>
+<button type="submit" class="btn btn-primary">
+ Submit Feedback
+</button>
